@@ -1,54 +1,68 @@
 # 🎓 Multimodal Attendance & Engagement Agent
 
-An AI-assisted classroom monitoring and analytics platform that combines computer vision, audio signal analysis, and data-driven teaching suggestions.
+An AI-assisted classroom monitoring and analytics platform built using **Python, Streamlit, OpenCV, and audio processing**.
+
+The project aims to support classroom attendance tracking, participant monitoring, audio analysis, engagement insights, and classroom reporting through a web-based dashboard.
+
+---
 
 ## 📌 Project Overview
 
-The **Multimodal Attendance & Engagement Agent** is designed to support classroom attendance management and activity analysis through a web-based dashboard.
+The **Multimodal Attendance & Engagement Agent** is a modular classroom intelligence prototype that combines computer vision, audio signal processing, and data analytics.
 
-The system uses webcam-based face detection and anonymous participant tracking to estimate visible duration. It also provides classroom audio analysis, attendance reports, student management, and rule-based teaching suggestions.
+It uses webcam-based face detection and anonymous participant tracking to estimate visible duration. It also provides modules for student management, classroom audio analysis, engagement analytics, AI-assisted suggestions, and report generation.
+
+> **Note:** Attendance is estimated using anonymous face tracking. The current implementation does not identify students by their real faces.
 
 ## ✨ Features
 
-- **Dashboard:** View classroom attendance statistics and visual analytics.
-- **Live Attendance:** Detect faces through a webcam and assign anonymous participant IDs.
-- **Student Management:** Register and manage student information.
-- **Audio Analysis:** Upload WAV recordings and visualize sound activity.
-- **Engagement Analytics:** Explore attendance duration and classroom audio indicators.
-- **AI Teaching Assistant:** Generate rule-based teaching suggestions from available classroom indicators.
-- **Reports & Export:** Generate attendance reports in CSV and PDF formats.
-- **Settings:** Configure attendance duration and camera preferences.
+The application contains eight main modules:
+
+| Module | Description |
+|---|---|
+| 📊 Dashboard | Classroom attendance statistics and visual analytics |
+| 📷 Live Attendance | Webcam-based face detection and anonymous participant tracking |
+| 👨‍🎓 Student Management | Student record management |
+| 🎙️ Audio Analysis | Classroom audio analysis module |
+| 📈 Engagement Analytics | Classroom engagement analysis module |
+| 🤖 AI Assistant | AI-assisted classroom insights and suggestions |
+| 📄 Reports | Attendance summaries and CSV/PDF report generation |
+| ⚙️ Settings | Attendance threshold and camera configuration |
 
 ## 🛠️ Technology Stack
 
-| Component | Technology |
-|---|---|
-| Programming Language | Python |
-| Web Interface | Streamlit |
-| Computer Vision | OpenCV |
-| Data Analysis | Pandas, NumPy |
-| Visualizations | Plotly |
-| Webcam Integration | Streamlit-WebRTC |
-| Database | SQLite |
-| Audio Processing | Python, SoundFile |
-| PDF Reports | ReportLab |
+- **Programming Language:** Python
+- **Frontend / Dashboard:** Streamlit
+- **Computer Vision:** OpenCV
+- **Video Streaming:** Streamlit-WebRTC
+- **Data Processing:** Pandas
+- **Data Visualization:** Plotly
+- **Database:** SQLite
+- **Audio Processing:** Python audio-processing libraries
+- **Reports:** CSV and PDF generation
 
-## 📂 Project Structure
+## 📁 Project Structure
 
 ```text
 Multimodal_Attendance_Agent/
 │
+├── agent/
+├── assets/
 ├── attendance/
 │   ├── attendance.py
 │   ├── detection.py
 │   └── webcam_processor.py
 │
 ├── audio/
-├── agent/
 ├── config/
 ├── dashboard/
+│   └── analytics.py
+│
 ├── database/
+│   └── db.py
+│
 ├── data/
+│
 ├── engagement/
 │
 ├── pages/
@@ -61,7 +75,9 @@ Multimodal_Attendance_Agent/
 │   ├── 7_Reports.py
 │   └── 8_Settings.py
 │
+├── utils/
 ├── app.py
+├── record_audio.py
 ├── requirements.txt
 ├── README.md
 └── .gitignore
@@ -72,13 +88,13 @@ Multimodal_Attendance_Agent/
 ### 1. Clone the repository
 
 ```bash
-git clone https://github.com/YOUR_USERNAME/YOUR_REPOSITORY.git
+git clone https://github.com/siddhurve2497-ux/multimodal-attendance-agent.git
 ```
 
 ### 2. Open the project folder
 
 ```bash
-cd YOUR_REPOSITORY
+cd multimodal-attendance-agent
 ```
 
 ### 3. Create a virtual environment
@@ -89,7 +105,7 @@ python -m venv venv
 
 ### 4. Activate the virtual environment
 
-Windows PowerShell:
+**Windows PowerShell:**
 
 ```powershell
 .\venv\Scripts\Activate.ps1
@@ -109,37 +125,33 @@ streamlit run app.py
 
 The application will open in your browser.
 
-## 📊 Attendance Method
+## 📷 Application Screenshots
 
-The system uses Haar Cascade face detection and proximity-based participant tracking.
-
-- Each tracked participant receives an anonymous ID.
-- Visible duration is estimated during the session.
-- Attendance status is determined using the configured minimum duration.
-- The default attendance threshold is configurable through Settings.
-
-**Note:** This prototype does not identify a person's real-world identity. Face tracking and visible-duration measurements are estimates and may be affected by camera position, lighting, occlusion, and movement.
+Screenshots of the dashboard, live attendance, student management, audio analysis, engagement analytics, AI assistant, reports, and settings will be added here.
 
 ## 🔐 Privacy and Data Handling
 
 - Participant tracking uses anonymous IDs.
-- Student information is stored locally using SQLite.
-- Attendance records are stored as CSV files.
-- Audio recordings are analyzed when uploaded.
-- Personal recordings and student data should not be committed to a public repository.
+- The current face detection implementation does not perform facial identity recognition.
+- Attendance records and student databases are intended to remain local.
+- Personal attendance records, local databases, audio recordings, and credentials are excluded from Git using `.gitignore`.
 
-## 🚧 Project Status
+## 🚀 Future Improvements
 
-This project is an actively developed prototype.
+- Improve participant tracking accuracy.
+- Integrate more advanced audio signal analysis.
+- Develop more reliable engagement measurement.
+- Improve AI-assisted teaching recommendations.
+- Add authentication and role-based access.
+- Improve report customization.
+- Explore secure deployment options.
 
-Some capabilities, including engagement interpretation and teaching suggestions, use basic indicators and rule-based logic. They should not be interpreted as reliable measurements of attention, understanding, or learning.
+## 👨‍💻 Author
 
-## 👩‍💻 Author
+**GitHub:** [siddhurve2497-ux](https://github.com/siddhurve2497-ux)
 
 **Project:** Multimodal Attendance & Engagement Agent
 
-**Purpose:** Academic project and practical exploration of computer vision, audio analysis, and classroom analytics.
-
 ---
 
-⭐ If you find this project interesting, feel free to explore the repository and its features.
+⭐ If you find this project interesting, consider giving the repository a star!
