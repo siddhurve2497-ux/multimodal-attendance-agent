@@ -27,3 +27,4 @@ database/*.sqlite3
 .vscode/
 .DS_Store
 Thumbs.db
+agent.zip
